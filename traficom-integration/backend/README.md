@@ -91,7 +91,7 @@ There is no self-registration. A valid sign-in with no provisioned account gets 
 | `ASTRASYNC_LLM_N8N_ALLOWED_HOSTS` | No | Extra local host names (e.g. a container name) the n8n URL may use |
 | `ASTRASYNC_LLM_API_KEY` | For a provider | `X-AstraSync-Secret` value for `n8n`; API key for `anthropic`. Server-side only |
 | `ASTRASYNC_LLM_MODEL` | No | Default `qwen3:8b` for `n8n` |
-| `ASTRASYNC_LLM_TIMEOUT_SECONDS` | No | n8n call timeout, default 120 (see `docs/operations/N8N_LOCAL_AI.md`) |
+| `ASTRASYNC_LLM_TIMEOUT_SECONDS` | No | n8n call timeout, default 120 |
 | `ASTRASYNC_LLM_MAX_ATTEMPTS` | No | Attempts per draft or answer when the model's reply is refused, default 2, maximum 3 |
 | `ASTRASYNC_AI_CLASSIFICATIONS` | No | Default `PUBLIC,INTERNAL` |
 | `ASTRASYNC_BUILD_SHA` | No | Stored on each analysis run for replay |
@@ -164,4 +164,4 @@ npm --prefix traficom-integration/ui run dev
 
 Then open `http://127.0.0.1:5173`.
 
-Ports default to API 8800, identity provider 8801 and UI 5173. To use others (for example where Windows reserves 8800/8801), set `ASTRASYNC_DEV_API_PORT`, `ASTRASYNC_DEV_IDP_PORT` and `ASTRASYNC_DEV_UI_PORT` in the environment or in the git-ignored `dev_stack.local.env` (start from `dev_stack.local.env.example`), and the matching UI values in the git-ignored `../ui/.env.development.local`. Invalid, duplicate or unavailable ports stop the stack with the fix. The seeded personas follow the configured issuer; see `docs/DEVELOPMENT_PROGRESS.md`.
+Ports default to API 8800, identity provider 8801 and UI 5173. To use others (for example where Windows reserves 8800/8801), set `ASTRASYNC_DEV_API_PORT`, `ASTRASYNC_DEV_IDP_PORT` and `ASTRASYNC_DEV_UI_PORT` in the environment or in the git-ignored `dev_stack.local.env` (start from `dev_stack.local.env.example`), and the matching UI values in the git-ignored `../ui/.env.development.local`. Invalid, duplicate or unavailable ports stop the stack with the fix. The seeded personas follow the configured issuer.

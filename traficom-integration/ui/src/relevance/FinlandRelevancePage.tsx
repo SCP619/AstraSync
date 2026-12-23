@@ -2,8 +2,8 @@
  * Finland frequency relevance (TR-REL-004/005, workflow B). Calls
  * `GET /finland-relevance/frequency-screen` and shows the server's answer as given: Finnish M4
  * allocations and special-interest stations in separate lists, the stages that are not assessed
- * as not assessed, and overlap as a screening signal only. Layout from the Lovable design
- * (`contract-views.tsx`, `finland.tsx`); nothing here is computed in the browser.
+ * as not assessed, and overlap as a screening signal only.
+ * Nothing here is computed in the browser.
  */
 import { CheckCircle2, CircleDashed, XCircle } from "lucide-react";
 import { useState, type FormEvent } from "react";

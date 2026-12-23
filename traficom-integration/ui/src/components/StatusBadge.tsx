@@ -1,7 +1,7 @@
 /**
  * Status badges: always an icon plus words, never colour alone (DBD section 2, TR-UX-003).
- * Adapted from the Lovable prototype (`status.tsx`) to the API's enums. The rose "concern" tone is
- * used only for a potential limit exceedance, which the server sets only with a verified criterion.
+ * Mapped to the API's enums. The rose "concern" tone is used only for a
+ * potential limit exceedance, which the server sets only with a verified criterion.
  */
 import {
   AlertOctagon,

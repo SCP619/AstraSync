@@ -35,8 +35,8 @@ traficom-integration/ui/e2e/.venv/
 traficom-integration/ui/e2e/.stack.log
 traficom-integration/ui/e2e/*.xml
 
-# Personal Claude Code settings (attribution off for this repo)
-.claude/settings.local.json
+# Personal tool settings
+.*/settings.local.json
 
 # Per-machine development overrides (ports and similar).
 traficom-integration/backend/dev_stack.local.env

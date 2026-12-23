@@ -1,5 +1,4 @@
-/* AstraSync semantic components, generated with Lovable (project 97dc87fa, commit 8154440) for a
-   PostHog-style product-analytics look. Plain CSS over the tokens in tokens.css; loaded after
+/* AstraSync semantic components for a product-analytics look. Plain CSS over the tokens in tokens.css; loaded after
    styles.css so these rules win at equal specificity. Dark is the default; .light swaps tokens. */
 @layer components {
 body { margin: 0; background: var(--background); color: var(--foreground); font: 14px/1.55 var(--font-sans); letter-spacing: 0; -webkit-font-smoothing: antialiased; }

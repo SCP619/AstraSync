@@ -79,5 +79,5 @@ check.
 - Never put secrets in settings files committed to Git; CI runs gitleaks over the full history.
 - Dependency audits and SBOMs: `.github/workflows/supply-chain.yml` (weekly and on every PR).
 - Release packages are unsigned until signing keys are provided (TR-SEC-006).
-- Restricted data must not be sent to Lovable or any AI provider outside
+- Restricted data must not be sent to any external tool or AI provider outside
   `ASTRASYNC_AI_CLASSIFICATIONS`.

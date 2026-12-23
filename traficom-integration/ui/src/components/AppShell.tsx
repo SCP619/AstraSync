@@ -1,8 +1,7 @@
 /**
  * The signed-in layout: sidebar on wide screens, bottom navigation on narrow ones (DBD section 3).
- * Adapted from the Lovable design-system prototype (project 97dc87fa, `app-shell.tsx`) to this
- * app's router, capabilities and live alert counts. Only one navigation is rendered at a time,
- * so links are never announced twice.
+ * Uses this app's router, capabilities and live alert counts. Only one navigation is rendered at a
+ * time, so links are never announced twice.
  */
 import { Bell, Briefcase, FileSearch, FlaskConical, Gauge, Library, LogOut, MapPin, Radio, Sparkles, Upload, Users } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";

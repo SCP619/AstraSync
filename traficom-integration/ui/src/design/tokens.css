@@ -1,6 +1,5 @@
 /*
- * AstraSync design tokens (DBD section 2), from the Lovable design-system prototype
- * (project 97dc87fa, commit 3fee762). Dark is the default; `.light` on <html> gives the light
+ * AstraSync design tokens (DBD section 2). Dark is the default; `.light` on <html> gives the light
  * theme, with text and status colours at WCAG 2.2 AA contrast on surfaces.
  * Fonts are system fallbacks only: the native CSP allows no external font loads.
  */

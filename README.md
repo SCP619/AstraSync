@@ -41,15 +41,46 @@ Separate evaluation outputs for the two challenge issues: [`evaluation/`](evalua
 
 ### Web / Windows desktop
 
-1. Set up the PC: [`docs/WINDOWS_DEVELOPMENT_SETUP.md`](docs/WINDOWS_DEVELOPMENT_SETUP.md).
-2. Start the backend: `traficom-integration\backend\.venv\Scripts\python traficom-integration\backend\tests\support\dev_stack.py all`
-3. Start the UI: `npm --prefix traficom-integration\ui run dev`, open http://127.0.0.1:5173 and choose a
-   persona (development sign-in, no passwords).
-4. Pages: Dashboard, AI agent, Cases (Overview, Methods, Criteria, Evidence, Draft and review, Ask),
-   IFIC issues, Finland relevance, Alerts, Source library, Upload, Users and access.
-5. Judge demonstration without sign-in: `/demo` (or `?demo=judge`), synthetic data:
-   [`docs/operations/JUDGE_DEMO.md`](docs/operations/JUDGE_DEMO.md).
-6. Optional local AI: [`docs/operations/N8N_LOCAL_AI.md`](docs/operations/N8N_LOCAL_AI.md).
+You need Git, Python 3.11 and Node.js 22. Run every command from the repository root (PowerShell).
+
+1. Get the code and install the backend:
+
+   ```powershell
+   git clone https://github.com/SCP619/AstraSync.git; Set-Location AstraSync
+   py -3.11 -m venv traficom-integration\backend\.venv
+   traficom-integration\backend\.venv\Scripts\python -m pip install -r traficom-integration\backend\requirements-dev.lock -r astrasync-core-lib\requirements.lock
+   traficom-integration\backend\.venv\Scripts\python -m pip install --no-deps -e traficom-integration\backend -e astrasync-core-lib
+   ```
+
+2. Install the UI:
+
+   ```powershell
+   npm --prefix traficom-integration\ui ci
+   ```
+
+3. Start the backend (identity provider, API and worker) and leave it running:
+
+   ```powershell
+   traficom-integration\backend\.venv\Scripts\python traficom-integration\backend\tests\support\dev_stack.py all
+   ```
+
+4. In a second terminal, start the UI:
+
+   ```powershell
+   npm --prefix traficom-integration\ui run dev
+   ```
+
+5. Open http://127.0.0.1:5173 and choose a persona (development sign-in, no passwords). For the judge
+   demonstration without sign-in, open http://127.0.0.1:5173/demo (synthetic data).
+
+On Linux or macOS, use `python3.11 -m venv`, `.venv/bin/python` and forward slashes.
+
+Pages: Dashboard, AI agent, Cases (Overview, Methods, Criteria, Evidence, Draft and review, Ask),
+IFIC issues, Finland relevance, Alerts, Source library, Upload, Users and access.
+
+Optional local AI: import the workflow in `traficom-integration/n8n/` into n8n and set the
+`ASTRASYNC_LLM_*` variables listed in the [backend README](traficom-integration/backend/README.md).
+If ports 8800, 8801 or 5173 are taken, the same README explains how to change them.
 
 The Windows desktop package (Tauri) is built in CI and is unsigned.
 
@@ -63,15 +94,21 @@ and identity provider reachable from the device. Push notifications are not conf
 
 | Topic | Document |
 | --- | --- |
-| Architecture decisions | [`docs/ARCHITECTURE_DECISIONS.md`](docs/ARCHITECTURE_DECISIONS.md) |
 | IFIC pipeline | [`docs/architecture/IFIC_PIPELINE.md`](docs/architecture/IFIC_PIPELINE.md) |
 | Record store (Parquet/DuckDB) | [`docs/architecture/STAGE6_RECORD_STORE.md`](docs/architecture/STAGE6_RECORD_STORE.md) |
-| API contract decisions | [`traficom-integration/contract/DECISIONS.md`](traficom-integration/contract/DECISIONS.md) |
 | Backend configuration | [`traficom-integration/backend/README.md`](traficom-integration/backend/README.md) |
 | Organizer clarifications | [`docs/TRAFICOM_CHALLENGE_CLARIFICATIONS.md`](docs/TRAFICOM_CHALLENGE_CLARIFICATIONS.md) |
-| Requirements and status | [`docs/REQUIREMENTS_MATRIX.md`](docs/REQUIREMENTS_MATRIX.md), [`docs/DEVELOPMENT_PROGRESS.md`](docs/DEVELOPMENT_PROGRESS.md) |
+| Installation and custom ports | [`INSTALLATION_GUIDE.md`](submission/AstraSync_Traficom_Final/05_Code_Repository/INSTALLATION_GUIDE.md) |
+| UI and native clients | [`traficom-integration/ui/README.md`](traficom-integration/ui/README.md) |
 | Operations runbook | [`docs/operations/RUNBOOK.md`](docs/operations/RUNBOOK.md) |
-| Handoff / new PC | [`docs/NEW_PC_HANDOFF.md`](docs/NEW_PC_HANDOFF.md) |
+
+## Tests
+
+```powershell
+Push-Location traficom-integration\backend; .venv\Scripts\python -m pytest; Pop-Location
+Push-Location astrasync-core-lib; ..\traficom-integration\backend\.venv\Scripts\python -m pytest; Pop-Location
+npm --prefix traficom-integration\ui test
+```
 
 ## Technology stack
 

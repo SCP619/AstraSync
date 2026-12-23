@@ -30,23 +30,23 @@
     "vitest": "^3.2.4"
   },
   "dependencies": {
-    "@capacitor/android": "^7.6.10",
+    "@capacitor/android": "^7.6.11",
     "@capacitor/app": "^7.1.2",
     "@capacitor/browser": "^7.0.5",
-    "@capacitor/core": "^7.6.10",
+    "@capacitor/core": "^7.6.11",
     "@capacitor/push-notifications": "^7.0.7",
-    "@tauri-apps/api": "^2.12.4",
+    "@tauri-apps/api": "^2.13.0",
     "@tauri-apps/plugin-deep-link": "^2.6.3",
-    "@tauri-apps/plugin-notification": "^2.8.0",
-    "@tauri-apps/plugin-opener": "^2.7.2",
-    "@types/three": "0.170.0",
+    "@tauri-apps/plugin-notification": "^2.8.1",
+    "@tauri-apps/plugin-opener": "^2.7.3",
+    "@types/three": "0.187.0",
     "clsx": "2.1.1",
-    "lucide-react": "0.575.0",
-    "oidc-client-ts": "^3.3.0",
+    "lucide-react": "0.577.0",
+    "oidc-client-ts": "^3.5.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.18.8",
-    "tailwind-merge": "3.5.0",
-    "three": "0.170.0"
+    "tailwind-merge": "3.7.3",
+    "three": "0.187.0"
   }
 }

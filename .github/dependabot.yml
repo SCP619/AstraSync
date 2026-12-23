@@ -1,0 +1,19 @@
+# Weekly dependency updates for the UI, so security patches arrive as tested pull requests.
+# Major versions are left out of the routine updates because they need a manual check.
+# Dependabot security updates, when enabled in the repository settings, still propose them.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /traficom-integration/ui
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      ui-production:
+        dependency-type: production
+      ui-development:
+        dependency-type: development
